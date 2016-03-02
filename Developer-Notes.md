@@ -39,3 +39,19 @@ Verbose Output of Failed Tests
 ```
 env CTEST_OUTPUT_ON_FAILURE=1 ninja test
 ```
+
+Updating Test data
+==============================
+
+If you add or edit files in the [test data repository](https://github.com/denovogear/testdata) you will need to edit the `tests/CMakeLists.txt` file of the `denovogear` repo to ensure the new data is downloaded when tests are run. Specifically you  need to include the sha-1 hash for the commit that includes your changes and an md5 checksum for the contents of the repo. 
+
+```cmake
+SET(TESTDATA_COMMIT 6e82a87)
+SET(TESTDATA_MD5 956b2720e25bc4d30deb045d85f8b5d4)
+```
+
+The sha can be found on the repo's github page, or by typing `git log` on your local machine. The md5 sum can be generated with a one-liner
+
+```sh
+wget -q -O -  https://api.github.com/repos/denovogear/testdata/tarball/${commit-sha}  | md5sum
+```
