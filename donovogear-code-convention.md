@@ -16,4 +16,9 @@ Sometimes it's ok to use a _using-directive_ to make all names from a namespace 
 
 ##[Naming](https://google.github.io/styleguide/cppguide.html#Naming)
 ####Constant Names
-Variables declared constexpr or const, don't have to start with _k_. Use UPPER_CASE (?)
+Variables declared constexpr or const, **don't** have to start with _k_. Use **UPPER_CASE**
+
+
+##[Formatting](https://google.github.io/styleguide/cppguide.html#Formatting)
+####Spaces vs. Tabs
+Default indent **4** spaces at a time.
