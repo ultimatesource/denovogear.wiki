@@ -4,7 +4,7 @@ Squashing a branch before issuing a pull request
  2. Squash branch and add commit message to beginning of log:
 
     ```
-     git checkout feature/xyz
+     git checkout -b feature/xyz-squashed feature/xyz
      git rebase -i develop
      ```
 
