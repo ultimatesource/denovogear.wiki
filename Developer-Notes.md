@@ -92,6 +92,7 @@ Setting up Eclipse development environment for Denovogear
 6. Get the C++ Indexer working
   1. Right click on the Project in the Project Explorer window and go to Project -> Properties -> C/C++ General -> Paths and Symbols -> Source Location Tab:
     * Set the source folder to only be /denovogear/src
+    * Click Edit Filter and add exclusion rules for *.in, *.txt and *.xmh.
   2. Go to C/C++ General -> Preprocessor Include Paths -> Providers tab and select "CDT GCC Build-in Compiler Settings"
     * To the command line arguments add -std=C++11
   3. Click on Project -> C/C++ Index -> Rebuild
