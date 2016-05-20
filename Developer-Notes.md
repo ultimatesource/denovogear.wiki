@@ -82,12 +82,13 @@ Setting up Eclipse development environment for Denovogear
     * Build command: cmake -DCMAKE_BUILD_TYPE=Debug ..
   3. Once created, click on the hammer to build target. Open Window -> Other -> General -> Console to see the progress of the cmake command.
 5. Get the make command to run properly.
-  1 Right click on the project in the Project Explorer and go to Properties -> C/C++ Build -> Builder Settings tab
+  1. Right click on the project in the Project Explorer and go to Properties -> C/C++ Build -> Builder Settings tab
   * Build command: make
   * Build directory: $WORKSPACE/denovogear/build
-  2 Open the Behavior tab and set:
+  2. Open the Behavior tab and set:
     * Build (Incremental build): [blank value]
-  3 Click on the Project and go to Project -> Build Project. Output of make will be displayed in the console.
+  3. Click on the Project and go to Project -> Build Project. Output of make will be displayed in the console.
+  4. Optional: Create a target for running the unit-tests. In the build directory Create another target with name "Make Test", Make Target = "test", and Build command = "make".
 6. Get the C++ Indexer working
   1. Right click on the Project in the Project Explorer window and go to Project -> Properties -> C/C++ General -> Paths and Symbols -> Source Location Tab:
     * Set the source folder to only be /denovogear/src
