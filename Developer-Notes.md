@@ -89,11 +89,12 @@ Setting up Eclipse development environment for Denovogear
     * Build (Incremental build): [blank value]
   3 Click on the Project and go to Project -> Build Project. Output of make will be displayed in the console.
 6. Get the C++ Indexer working
-  1 Right click on the Project in the Project Explorer window and go to Project -> Properties -> C/C++ General -> Paths and Symbols -> Source Location Tab:
+  1. Right click on the Project in the Project Explorer window and go to Project -> Properties -> C/C++ General -> Paths and Symbols -> Source Location Tab:
     * Set the source folder to only be /denovogear/src
   2. Go to C/C++ General -> Preprocessor Include Paths -> Providers tab and select "CDT GCC Build-in Compiler Settings"
     * To the command line arguments add -std=C++11
   3. Click on Project -> C/C++ Index -> Rebuild
+  4. Note: If eclipse is still showing unresolved classes in boost/std/htslib, right click on the project and select Index -> Freshen all files and let the index rebuild completely. Otherwise unresolved links should only occur if headers are missing or not properly included.
 7. Set up Run/Debug environment.
   1. Right click on Project and go to Run As -> Run Configuration
   2. Create New C/C++ Application
