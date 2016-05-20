@@ -64,3 +64,42 @@ The sum can also be generated with a one-liner
 ```sh
 wget -q -O -  https://api.github.com/repos/denovogear/testdata/tarball/${commit-sha}  | sha256sum
 ```
+
+Setting up Eclipse development environment for Denovogear
+=========================================================
+1. Install Eclipse CDT
+2. Checkout denovogear (assuming into directory $WORKSPACE/denovogear)
+3. Open Eclipse and go to File -> New -> C++ Project, create project with properties:
+  * Empty Project
+  * (Default) Location should be set to $WORKSPACE
+  * Project Name: denovogear (Should say 'Directory with that name already exists')
+  * Linux GCC Toolchains
+4. Create a Make Target to execute cmake command
+  1. Window -> Show View -> Other -> Make -> Make Target
+  2. In "Make Target" window go to build directory and click on "New Make Target" button. 
+    * Target name: CMake Debug
+    * Make target: [leave blank]
+    * Build command: cmake -DCMAKE_BUILD_TYPE=Debug ..
+  3. Once created, click on the hammer to build target. Open Window -> Other -> General -> Console to see the progress of the cmake command.
+5. Get the make command to run properly.
+  1 Right click on the project in the Project Explorer and go to Properties -> C/C++ Build -> Builder Settings tab
+  * Build command: make
+  * Build directory: $WORKSPACE/denovogear/build
+  2 Open the Behavior tab and set:
+    * Build (Incremental build): [blank value]
+  3 Click on the Project and go to Project -> Build Project. Output of make will be displayed in the console.
+6. Get the C++ Indexer working
+  1 Right click on the Project in the Project Explorer window and go to Project -> Properties -> C/C++ General -> Paths and Symbols -> Source Location Tab:
+    * Set the source folder to only be /denovogear/src
+  2. Go to C/C++ General -> Preprocessor Include Paths -> Providers tab and select "CDT GCC Build-in Compiler Settings"
+    * To the command line arguments add -std=C++11
+  3. Click on Project -> C/C++ Index -> Rebuild
+7. Set up Run/Debug environment.
+  1. Right click on Project and go to Run As -> Run Configuration
+  2. Create New C/C++ Application
+    * In Main tab set the C/C++ Application: build/src/dng-call
+    * In the Arguments tab use the add any Program arguments as a single line.
+  3. Click on the Project, then choose Run -> Run or Run -> Debug. Output will be displayed in console window.
+
+TODO: Get eclipse to run ninja, git, and use proper code formatting.
+
