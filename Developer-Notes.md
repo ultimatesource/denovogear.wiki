@@ -81,14 +81,20 @@ Setting up Eclipse development environment for Denovogear
     * Make target: [leave blank]
     * Build command: cmake -DCMAKE_BUILD_TYPE=Debug ..
   3. Once created, click on the hammer to build target. Open Window -> Other -> General -> Console to see the progress of the cmake command.
+  4. Ninja: Create a target for running the ninja. In the build directory Create a target with;
+    * Target name: CMake Debug Ninja
+    * Make target: [leave blank]
+    * Build command: cmake -DCMAKE_BUILD_TYPE=Debug -D"Ninja" ..
+  5. Optional: Create a target for running the unit-tests. In the build directory Create another target with name "Make Test", Make Target = "test", and Build command = "make".
 5. Get the make command to run properly.
   1. Right click on the project in the Project Explorer and go to Properties -> C/C++ Build -> Builder Settings tab
-  * Build command: make
+  * Build command: `make -j4`
   * Build directory: $WORKSPACE/denovogear/build
-  2. Open the Behavior tab and set:
+  2. Open the Behavior tab and:
+    * Tick "Enable parallel build"
     * Build (Incremental build): [blank value]
   3. Click on the Project and go to Project -> Build Project. Output of make will be displayed in the console.
-  4. Optional: Create a target for running the unit-tests. In the build directory Create another target with name "Make Test", Make Target = "test", and Build command = "make".
+  4. Nanja: Make sure target "CMake Debug Ninja" exist and set Build command: `PATH_NINJA_COMMAND`
 6. Get the C++ Indexer working
   1. Right click on the Project in the Project Explorer window and go to Project -> Properties -> C/C++ General -> Paths and Symbols -> Source Location Tab:
     * Set the source folder to only be /denovogear/src
@@ -96,7 +102,11 @@ Setting up Eclipse development environment for Denovogear
   2. Go to C/C++ General -> Preprocessor Include Paths -> Providers tab and select "CDT GCC Build-in Compiler Settings"
     * To the command line arguments add -std=C++11
   3. Click on Project -> C/C++ Index -> Rebuild
-  4. Note: If eclipse is still showing unresolved classes in boost/std/htslib, right click on the project and select Index -> Freshen all files and let the index rebuild completely. Otherwise unresolved links should only occur if headers are missing or not properly included.
+  4. Note: If Eclipse is still showing unresolved classes in boost/std/htslib, right click on the project and select Index -> Freshen all files and let the index rebuild completely. Otherwise unresolved links should only occur if headers are missing or not properly included.
+  5. Note: If Eclipse is still showing unresolved classes Eigen, then you need to manually add Eigen to include path.
+    * Right click on the project in the Project Explorer and go to Properties -> C/C++ General -> Paths and Symbols.     
+    * Go to "Includes" tab and select "GNC C++". Click "Add..." and select the location of `${INCLUDE_DIR}/eigen3/` and `${INCLUDE_DIR}/eigen3/unsupported/` folder.
+
 7. Set up Run/Debug environment.
   1. Right click on Project and go to Run As -> Run Configuration
   2. Create New C/C++ Application
@@ -104,5 +114,21 @@ Setting up Eclipse development environment for Denovogear
     * In the Arguments tab use the add any Program arguments as a single line.
   3. Click on the Project, then choose Run -> Run or Run -> Debug. Output will be displayed in console window.
 
-TODO: Get eclipse to run ninja, git, and use proper code formatting.
+8. Set up Code Style.
+  1. Go to Window -> Preferences -> C/C++ -> Code Style
+    * Go to Name Style - Code and select the following (based on 
+[Naming](https://google.github.io/styleguide/cppguide.html#Naming) and 
+[Class_Format](https://google.github.io/styleguide/cppguide.html#Class_Format) ):
+      * Constant: Upper Case, Word Delimiter=`-`
+      * Variable: Lower Case, Word Delimiter=`-`
+      * Class Field: Lower Case, Word Delimiter=`-`, Suffix='-'
+      * Class Method: Camel Case
+      * Getter Method: Original
+      * Setter Method: Original, prefix=`set_`
+    * Go to Name Style - Files and select the following:
+      * C++ Header File: Lower Case, Word Delimiter=`-`, Suffix='.h'
+      * C++ Source File: Lower Case, Word Delimiter=`-`, Suffix='.cc'
+    
+    * TODO: Go to Formatter and Import the denovogear code format configuration file (which does not exist yet)
 
+TODO: Get Eclipse to run ninja, git, and use proper code formatting.
