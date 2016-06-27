@@ -115,20 +115,27 @@ Setting up Eclipse development environment for Denovogear
   3. Click on the Project, then choose Run -> Run or Run -> Debug. Output will be displayed in console window.
 
 8. Set up Code Style.
-  1. Go to Window -> Preferences -> C/C++ -> Code Style
-    * Go to Name Style - Code and select the following (based on 
+  1. Go to `Window -> Preferences -> C/C++ -> Code Style -> Name Style`
+    * Go to `Code` and select the following (based on 
 [Naming](https://google.github.io/styleguide/cppguide.html#Naming) and 
 [Class_Format](https://google.github.io/styleguide/cppguide.html#Class_Format) ):
-      * Constant: Upper Case, Word Delimiter=`-`
-      * Variable: Lower Case, Word Delimiter=`-`
-      * Class Field: Lower Case, Word Delimiter=`-`, Suffix='-'
+      * Constant: Upper Case, Word Delimiter=`_`
+      * Variable: Lower Case, Word Delimiter=`_`
+      * Class Field: Lower Case, Word Delimiter=`_`, Suffix='_'
       * Class Method: Camel Case
       * Getter Method: Original
       * Setter Method: Original, prefix=`set_`
-    * Go to Name Style - Files and select the following:
-      * C++ Header File: Lower Case, Word Delimiter=`-`, Suffix='.h'
-      * C++ Source File: Lower Case, Word Delimiter=`-`, Suffix='.cc'
+    * Go to `Files` and select the following:
+      * C++ Header File: Lower Case, Word Delimiter=`_`, Suffix=`.h`
+      * C++ Source File: Lower Case, Word Delimiter=`_`, Suffix=`.cc`
     
-    * TODO: Go to Formatter and Import the denovogear code format configuration file (which does not exist yet)
+  2. Go to `Window -> Preferences -> C/C++ -> Code Style -> Formatter`
+    * Create a new profile based on `K&R`
+    * Click `Edit` and change the following
+      * `Indentation` - tick `Statements with 'switch' body`
+      * `New Lines` - tick `before colon in constructor initializer list`
+
+
+  * TODO: Go to Formatter and Import the denovogear code format configuration file (which does not exist yet)
 
 TODO: Get Eclipse to run ninja, git, and use proper code formatting.
