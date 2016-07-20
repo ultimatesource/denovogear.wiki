@@ -43,7 +43,7 @@ env CTEST_OUTPUT_ON_FAILURE=1 ninja test
 Updating Test data
 ==============================
 
-If you add or edit files in the [test data repository](https://github.com/denovogear/testdata) you will need to edit the `tests/CMakeLists.txt` file of the `denovogear` repo to ensure the new data is downloaded when tests are run. Specifically you  need to include the sha-1 hash for the commit that includes your changes and an SHA256 checksum for the contents of the repo. 
+If you add or edit files in the [test data repository](https://github.com/denovogear/testdata) you will need to edit the `Tests/CMakeLists.txt` file of the `denovogear` repo to ensure the new data is downloaded when tests are run. Specifically you  need to include the sha-1 hash for the commit that includes your changes and an SHA256 checksum for the contents of the repo. 
 
 ```cmake
 SET(TESTDATA_COMMIT c4ff355)
@@ -64,6 +64,8 @@ The sum can also be generated with a one-liner
 ```sh
 wget -q -O -  https://api.github.com/repos/denovogear/testdata/tarball/${commit-sha}  | sha256sum
 ```
+
+Run `make testdata` to verify that it works.
 
 Setting up Eclipse development environment for Denovogear
 =========================================================
