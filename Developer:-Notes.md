@@ -1,3 +1,20 @@
+Profiling Code
+==============
+### gperftools
+ 1. Install `gperftools` and `libunwind`.
+ 2. Enable `gperfools` support in CMake: e.g. `cd build/debug && cmake -DDNG_DEVEL_ENABLE_GPERFTOOLS=1 ../..`
+ 3. Run dng the `CPUPROFILE` env variable set: e.g. `env CPUPROFILE=dng-loglike.prof src/dng-loglike ....`
+ 4. Run `pprof` to analyze output
+
+Note: gperftools can produce false output if the program links against libraries that have had their symbols stripped. This is because it cannot accurately find the name of non-exported functions without the symbols.
+
+### Valgrind/Callgrind
+
+Callgrind is slower than gperftools, but can provide more detailed information including information about cache misses.
+ - `valgrind --tool=callgrind [callgrind options] your-program [program options]`
+
+[Callgrind Manual](http://valgrind.org/docs/manual/cl-manual.html)
+
 Squashing a branch before issuing a pull request
 ================================================
  1. Review log and write comprehensive commit message
@@ -39,6 +56,11 @@ Verbose Output of Failed Tests
 ```
 env CTEST_OUTPUT_ON_FAILURE=1 ninja test
 ```
+or
+```
+ctest -V
+```
+
 
 Updating Test data
 ==============================
