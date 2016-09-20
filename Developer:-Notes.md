@@ -162,4 +162,7 @@ Setting up Eclipse development environment for Denovogear
 
   * TODO: Go to Formatter and Import the denovogear code format configuration file (which does not exist yet)
 
+9. Troubleshooting
+  * If nothing happen after using `build target`, try resetting the `build location` in `Properties` -> `C/C++ Build` -> `Builder Settings`
+
 TODO: Get Eclipse to run ninja, git, and use proper code formatting.
