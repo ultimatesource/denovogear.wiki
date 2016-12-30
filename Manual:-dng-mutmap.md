@@ -1,1 +1,1 @@
-placeholder
+The `dng mutmap` command depends on the `Rscript` executable being installed. In addition to this, the `R` libraries `kinship2`, `jsonlite`, and `argparser` need to be available to `Rscript`. You can install these libraries automatically by running the `mutmap/tools/install_r_dependencies.R` script.
