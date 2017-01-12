@@ -89,6 +89,16 @@ wget -q -O -  https://api.github.com/repos/denovogear/testdata/tarball/${commit-
 
 Run `make testdata` to verify that it works.
 
+
+How many digits?
+=========================================================
+**17**
+
+http://en.cppreference.com/w/cpp/types/climits
+
+http://en.cppreference.com/w/cpp/types/numeric_limits/max_digits10
+
+
 Setting up Eclipse development environment for Denovogear
 =========================================================
 1. Install Eclipse CDT
